@@ -21,6 +21,13 @@ manuscript / abstract / cover-letter text, a figure **or its caption / labels**,
 report, or a human-facing handoff or slide. **Not** for: source code, quick
 conversational answers, throwaway diagnostics, or internal scratch notes.
 
+**That list says what you hand the process, not what the review examines.** A codebase is not a
+deliverable you submit here. The code behind a number in a deliverable *is* in scope, and the
+paragraph below says so — the subject is the deliverable's content, whatever that content
+rests on. Reading the exclusion as *"the subject is prose"* is a misreading this section has
+produced more than once, and a tool's own framing is the first place to look when a reader
+describes it backwards.
+
 **When the deliverable rests on NEW analysis code** (a figure or number produced by a
 script written for this task), the review extends to that code — not just the prose.
 Agents 6–7 (RTFM, Reinventing the Wheel) below cover this.
@@ -483,6 +490,31 @@ defect a role whose unit matches it (11, 9), or it will be found by the reader i
      search target, not an optional field** — read the tool's publication page, not only the paper
      it was introduced in. A citation set can be complete back to 1968 and still miss the paper
      the same author published last year doing exactly what the deliverable claims as its own.
+   - **A description of what a named tool, corpus or method DOES is a claim, and that thing's own
+     documentation is the source.** Attribution is not only who made a thing; a deliverable that
+     says what it *does* has asserted something the thing itself can refute. Read its own
+     description and check the sentence against it — then find the sentence saying what it is
+     **not**. A deliverable asserting the one job a tool disclaims is wrong in the most checkable
+     way available to a reader, and the link is one click away.
+     **Compare the object of the verb, not the vocabulary — and treat a mismatch as a reason to
+     read the source, never as the verdict.** Two sentences can share every word and take
+     different objects, so a search for the suspect terms returns both alike and no grep can
+     stand in for this check. Once the mismatch is found, rule on which defect it is, because
+     they are repaired differently: a sentence asserting what the thing **disclaims** is false,
+     while a sentence asserting a real part of what the thing does, with the condition dropped,
+     is **incomplete**. Check what the sentence says comes **out**, too: a *recomputed value*
+     exists to be compared against a quoted one, while *recomputed results* promise a
+     reproduction instead of a comparison. *Incident:* a letter described a document-review
+     harness as reviewing "the code" and recomputing "the results", lifting its vocabulary from
+     that harness's own page, which says it checks every **claim** against the data, the code, or
+     the earlier result. Comparing the objects — claim against code — is what surfaced the
+     sentence; reading the source then settled it as **incomplete rather than false**, since that
+     harness does reach the code, but only where something in the deliverable rests on it. The
+     sentence had dropped the condition, and with it the thing under review. A harder instance of
+     the same class, found the same way, asserted the one job its tool explicitly disclaims —
+     that one was false, and it shipped on a published page through a mechanical checker and
+     eleven adversarial roles. **Do not promote an omission to a contradiction**: by that test
+     every compression is a false statement, and the finding stops being actionable.
    - **Ask what the humans hold. Correspondence is a source.** Before reporting that a claim is
      unattributed, or that prior art could not be found, ask the people involved whether anyone
      **has already asked someone** — an email to a tool's author, a reviewer exchange, a
