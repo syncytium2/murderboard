@@ -126,6 +126,23 @@ paper you only half-remember: get the text or flag the paper.
   search target, not an optional field** — read the tool's publication page, not only the paper
   it was introduced in. A citation set can be complete back to 1968 and still miss the paper
   the same author published last year doing exactly what the deliverable claims as its own.
+- **A description of what a named tool, corpus or method DOES is a claim, and that thing's own
+  documentation is the source.** Attribution is not only who made a thing; a deliverable that
+  says what it *does* has asserted something the thing itself can refute. Read its own
+  description and check the sentence against it — then find the sentence saying what it is
+  **not**. A deliverable asserting the one job a tool disclaims is wrong in the most checkable
+  way available to a reader, and the link is one click away.
+  **Compare the object of the verb, not the vocabulary.** An inversion is rarely a wrong word;
+  it is the right words with the wrong noun in the object slot, so a search for the suspect
+  terms returns the true sentence and the false one alike, and no grep can stand in for this
+  check. Check what the sentence says comes **out**, too: a *recomputed value* exists to be
+  compared against a quoted one, while *recomputed results* promise a reproduction instead of
+  a comparison. *Incident:* a letter described a document-review harness as reviewing "the
+  code" and recomputing "the results", with every word taken from the harness's own page —
+  which says it checks every **claim** against the data, the code, or the earlier result, and
+  which is explicitly not for source code. An earlier instance of the same inversion shipped
+  on a published page, through a mechanical checker and eleven adversarial roles; what caught
+  both was a register pinning each claim to the line in the source that supports it.
 - **Ask what the humans hold. Correspondence is a source.** Before reporting that a claim is
   unattributed, or that prior art could not be found, ask the people involved whether anyone
   **has already asked someone** — an email to a tool's author, a reviewer exchange, a
