@@ -132,17 +132,25 @@ paper you only half-remember: get the text or flag the paper.
   description and check the sentence against it — then find the sentence saying what it is
   **not**. A deliverable asserting the one job a tool disclaims is wrong in the most checkable
   way available to a reader, and the link is one click away.
-  **Compare the object of the verb, not the vocabulary.** An inversion is rarely a wrong word;
-  it is the right words with the wrong noun in the object slot, so a search for the suspect
-  terms returns the true sentence and the false one alike, and no grep can stand in for this
-  check. Check what the sentence says comes **out**, too: a *recomputed value* exists to be
-  compared against a quoted one, while *recomputed results* promise a reproduction instead of
-  a comparison. *Incident:* a letter described a document-review harness as reviewing "the
-  code" and recomputing "the results", with every word taken from the harness's own page —
-  which says it checks every **claim** against the data, the code, or the earlier result, and
-  which is explicitly not for source code. An earlier instance of the same inversion shipped
-  on a published page, through a mechanical checker and eleven adversarial roles; what caught
-  both was a register pinning each claim to the line in the source that supports it.
+  **Compare the object of the verb, not the vocabulary — and treat a mismatch as a reason to
+  read the source, never as the verdict.** Two sentences can share every word and take
+  different objects, so a search for the suspect terms returns both alike and no grep can
+  stand in for this check. Once the mismatch is found, rule on which defect it is, because
+  they are repaired differently: a sentence asserting what the thing **disclaims** is false,
+  while a sentence asserting a real part of what the thing does, with the condition dropped,
+  is **incomplete**. Check what the sentence says comes **out**, too: a *recomputed value*
+  exists to be compared against a quoted one, while *recomputed results* promise a
+  reproduction instead of a comparison. *Incident:* a letter described a document-review
+  harness as reviewing "the code" and recomputing "the results", lifting its vocabulary from
+  that harness's own page, which says it checks every **claim** against the data, the code, or
+  the earlier result. Comparing the objects — claim against code — is what surfaced the
+  sentence; reading the source then settled it as **incomplete rather than false**, since that
+  harness does reach the code, but only where something in the deliverable rests on it. The
+  sentence had dropped the condition, and with it the thing under review. A harder instance of
+  the same class, found the same way, asserted the one job its tool explicitly disclaims —
+  that one was false, and it shipped on a published page through a mechanical checker and
+  eleven adversarial roles. **Do not promote an omission to a contradiction**: by that test
+  every compression is a false statement, and the finding stops being actionable.
 - **Ask what the humans hold. Correspondence is a source.** Before reporting that a claim is
   unattributed, or that prior art could not be found, ask the people involved whether anyone
   **has already asked someone** — an email to a tool's author, a reviewer exchange, a
