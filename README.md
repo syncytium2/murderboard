@@ -324,6 +324,16 @@ protocol and both hooks are **canonical here** as of 2026-08-21 — adopted when
 public, because a provenance stamp pointing into a private repo is a dead end for the reader
 and makes `murderboard_freshness.sh` permanently answer `2` (unknown).
 
+## Acknowledgments
+
+**Sue Moenter** (Department of Molecular & Integrative Physiology, University of Michigan), the
+principal investigator of the laboratory where the murderboard began, read the deliverables its
+earliest versions passed and caught what the review team had missed: discarded "islands" that
+were visibly real cells, terms left undefined, a deck that showed the fix before the problem, and
+a method credited to the wrong laboratory. Several of the process's rules exist because of those
+catches. The appendix of [`doc_review_process.md`](doc_review_process.md) records each one and
+refers to her as "the PI". She is not responsible for the process as written, or for its errors.
+
 ## License
 
 [Apache-2.0](LICENSE). Vendor it, modify it, ship it in commercial work — keep the notices and
