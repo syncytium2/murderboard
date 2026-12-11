@@ -634,14 +634,18 @@ cmd_manifest() {
   list=$(
     printf '%s\n' "$art"
     manifest_refs "$art" | while IFS= read -r r; do
-      case "$r" in /*) f="$r" ;; *) f="$dir/$r" ;; esac
+      # Every case pattern in this block carries a leading `(`. macOS's bash 3.2 mis-parses an
+      # unparenthesized pattern inside $( ): the arm's `)` closes the substitution early and the
+      # first `;;` is a syntax error at PARSE time, so the whole file fails to load and every
+      # subcommand dies, not just this one. The `(` is POSIX and bash 5 does not care.
+      case "$r" in (/*) f="$r" ;; (*) f="$dir/$r" ;; esac
       # LaTeX may omit the extension: \includegraphics{fig1} means fig1.pdf or fig1.png
       if [ ! -e "$f" ]; then
         case "${r##*/}" in
-          *.*) ;;
-          *) for ext in pdf png jpg jpeg eps svg tex; do
-               [ -f "$f.$ext" ] && { f="$f.$ext"; break; }
-             done ;;
+          (*.*) ;;
+          (*) for ext in pdf png jpg jpeg eps svg tex; do
+                [ -f "$f.$ext" ] && { f="$f.$ext"; break; }
+              done ;;
         esac
       fi
       [ -d "$f" ] && continue
