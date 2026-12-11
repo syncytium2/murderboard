@@ -2,7 +2,9 @@
   "forks": 0,
   "max_non_ci": 162,
   "max_view_uniques": 3,
-  "referrers": [],
+  "referrers": [
+    "zenodo.org"
+  ],
   "stars": 0,
   "watchers": 0
 }
