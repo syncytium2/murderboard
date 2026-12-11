@@ -65,8 +65,16 @@ set -u
 # a human either re-affirms the block and moves the date, or removes it. NOTHING here
 # expires on its own — an expired policy still blocks, because a cost gate that quietly
 # switches itself off at midnight is the worst object in this file.
+#
+# REVIEWED 2026-12-11, the first time this date came due: the build went red on
+# 2026-12-09 and Tony re-affirmed the block. The reason is unchanged — the fan-out
+# runs every role, so there is no cheap run, and the recorded incident is still the
+# only evidence anyone has from this repo: one run on the blocked model spent a
+# two-day allowance and returned no review. No new pricing was measured for this
+# review, and that is stated rather than implied: a re-affirmation resting on an
+# unchanged judgment is honest, one dressed up as a price check is not.
 BLOCKED="${MURDERBOARD_BLOCKED_MODELS:-fable}"
-REVIEW_BY="${MURDERBOARD_BLOCK_REVIEW_BY:-2026-12-08}"   # set 2026-09-08, +3 months
+REVIEW_BY="${MURDERBOARD_BLOCK_REVIEW_BY:-2027-03-11}"   # re-affirmed 2026-12-11, +3 months
 
 # The deliberate override. A gate with no way past it gets deleted rather than
 # obeyed, and then there is no gate and no record that there was one.
