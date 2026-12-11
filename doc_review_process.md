@@ -201,6 +201,33 @@ No fabricated or approximate citation. No internal contradiction. No filler.
      from the draft.** A draft written in one variety teaches its reviewers that variety, and they
      will enforce it. Any convention the drafter picked without being told is a claim like any
      other, and is checked like one.
+   - **A brief carries the artifact, its sources and its reader — never anyone's prior findings
+     (blocking, for the first pass of every round).** The blindness rule in step 4 governs the
+     passes *inside* a run: the follow-up pass may hold the previous finding list, the blind pass
+     may not. Nothing here said what to do when a finding list arrives from **outside** the run —
+     an earlier review by a different tool, a previous session's report, a tracker, a colleague's
+     comments, or the human's own list of what they already know is wrong — and the silence read as
+     permission, because handing it over looks like courtesy. It spares eleven reviewers from
+     re-reporting what is already being fixed.
+     It is the same defect as a non-blind first pass, bought more cheaply and so taken more
+     readily. **A list of what has already been found is a map of where the author has already
+     looked**, and role 4's one structural advantage is that it does not inherit that map. A
+     reviewer handed it confirms the items on it and stops at its edge — so the report comes back
+     agreeing with the previous review rather than second-guessing it, which is the one thing a
+     second review was for. The findings that justify a fan-out are the ones nobody has thought to
+     look for, and they sit exactly where the list is silent.
+     So the first pass of every round is briefed with no prior findings, whatever their source.
+     **Reconcile at step 3 instead**, where a duplicate costs a paragraph and where *we already
+     knew that* is a note attached to a finding rather than an instruction that stopped one from
+     being made. A prior list may then drive a follow-up pass on exactly the terms step 4 sets for
+     the round's own list: after the blind pass, never instead of it.
+     ⚠ **No gate can see a brief.** The record shows what every role reported and never what it was
+     told, so this rule rests on whoever writes the briefs — and a steered review reads in the
+     ledger exactly like an independent one, which is this document's recurring failure shape. If a
+     brief did carry prior findings, the record says so and names which roles got what.
+     *2026-12-11:* a consuming project asked for a review and offered, in good faith, twelve items
+     a different tool had already flagged, fixes pending. Handing those to the roles would have
+     bought a tidier report and a weaker one.
    - **The artifact is FROZEN while a round runs — the orchestrator included (blocking).** From
      the first spawn of a round until its last report is banked, **nobody modifies the artifact or
      anything it depends on**: the files it embeds or links locally (figures, tables, included
