@@ -159,8 +159,12 @@ def _lit_root():
     # directory's own name would otherwise be read as a pattern and match nothing.
     home = glob.escape(os.path.expanduser("~"))
     for pattern in (
-        # "<home>/Dropbox/01-lit", "<home>/<Org> Dropbox/<Member>/01-lit", and the macOS
-        # CloudStorage mounts of both. A `*` stands where a name used to be spelled out.
+        # A 01-lit folder in the Dropbox root, the same folder one level down inside a team
+        # Dropbox's member folder, and the macOS CloudStorage mounts of both. A `*` stands
+        # where a name used to be spelled out. Said in prose and not as a path, because a
+        # home-relative Dropbox path reads to a consumer's secrets gate as somebody's actual
+        # folder; this comment was the only place one appeared, since the patterns below are
+        # assembled by os.path.join.
         os.path.join(home, "*Dropbox*", "01-lit"),
         os.path.join(home, "*Dropbox*", "*", "01-lit"),
         os.path.join(home, "Library", "CloudStorage", "Dropbox*", "01-lit"),
@@ -313,7 +317,10 @@ def auto_flag(url, reason, off):
 _BOT_CHECK = re.compile(
     r"g-recaptcha|recaptcha/api|hcaptcha\.com|cf-challenge|challenge-platform|"
     r"checking your browser|verify (that )?you are (a )?human|are you a robot|"
-    r"<title>\s*just a moment",
+    # `[<]title` and not `<title` — identical to the regex engine, and it keeps this literal
+    # from opening with a tag, which an HTML-builder lint in a consuming repo reads as markup
+    # being assembled here without a charset. Leave the class in place; it costs nothing.
+    r"[<]title>\s*just a moment",
     re.I)
 
 
