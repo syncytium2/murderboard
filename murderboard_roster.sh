@@ -412,13 +412,36 @@ lookup_lines() {
 # ignored (`**unreached:** 3` is 3), as are the prefixes a Lookup: line may carry, a
 # "sources" or "(no route)" beside the key, and `=` as a separator; `none` reads as 0. A
 # missed count is a missed failure.
+#
+# THE COUNT MAY BE FOLLOWED BY A SENTENCE, and until 2026-12-12 it could not be. A real role
+# 6 report wrote `unreached: 0. Staude, Rotter & Grün 2010 … was not needed`, the first field
+# came out as `0.`, the numeric test refused it, and the gate reported `unreached: ?` — an
+# honest zero read as unparsable. It failed closed, so nothing passed that should not have,
+# and that is the whole of the good news. The author's recourse was worse than the bug: a
+# clean `unreached: 0` line appended below does NOT rescue the report, because any
+# unparsable line sets `bad` and a maximum of 0 cannot clear it, so the only way out was to
+# edit the reviewer's own words until the gate liked them. A gate that makes you rewrite
+# evidence to satisfy it is doing the opposite of its job. Reported by bugarach, from a run.
+#
+# So trailing punctuation on the value is dropped — and only trailing, which is the whole
+# point: `0.5` keeps its interior dot, stays unparsable, and still reads as `?`. A count is a
+# whole number of sources, so a fraction means the field was not the count and the gate must
+# not quietly take its integer part. `none` is normalized here rather than in sed, where
+# `^none\b` matched under GNU and not under BSD: `unreached: none at all` read as 0 on the
+# Linux leg of CI and as `?` on the macOS leg, and the selftest only ever tried a bare
+# `none`, so the split was invisible on both.
+#
+# ⚠ THE FIRST FIELD WINS, and that is a residual, not a fix: `unreached: 0 reachable, 3
+# unreached` reads 0. This predates the change above and applies to every value — asserted
+# in the selftest so it cannot move unnoticed, not defended. A role that buries a real count
+# behind a leading zero is caught by the main thread reading the report, not here.
 unreached_count() {
   unfenced "$1" | table_rows_as_lines | sed 's/[*_`]//g' | tr 'A-Z' 'a-z' \
     | grep -E "${LINE_PREFIX}(sources )?unreached( sources)?( \\([^)]*\\))?[[:space:]]*(:|=|—|–|-)" \
     | sed -E "s/${LINE_PREFIX}(sources )?unreached( sources)?( \\([^)]*\\))?[[:space:]]*(:|=|—|–|-)+[[:space:]]*//" \
-    | sed -E 's/^none\b/0/; s/^none$/0/' \
     | awk 'BEGIN { m = "" }
-           { if ($1 ~ /^[0-9]+$/) { if (m == "" || ($1 + 0) > (m + 0)) m = $1 } else bad = 1 }
+           { v = $1; sub(/[.,;:]+$/, "", v); if (v == "none") v = "0"
+             if (v ~ /^[0-9]+$/) { if (m == "" || (v + 0) > (m + 0)) m = v } else bad = 1 }
            END { if (bad && (m == "" || m == 0)) print "?"; else if (m != "") print m }'
 }
 
@@ -1365,6 +1388,34 @@ MB
   done
   printf 'role 2 said things\nunreached: none\n' > "$tmp/lkroles/02-doi-or-die.md"
   t 'unreached: none reads as 0'         0 cmd_check "$tmp/lk_arch.md"
+  # A COUNT FOLLOWED BY A SENTENCE. The first of these is the line a real role 6 wrote, which
+  # the gate read as `unreached: ?` and refused -- an honest zero called unparsable, and the
+  # author's only way out was editing the reviewer's words. `none` forms go through the same
+  # path, which is also where a GNU/BSD sed split used to live: `none at all` read as 0 on the
+  # Linux leg and `?` on the macOS leg, and nothing here tried it.
+  for form in 'unreached: 0. Staude, Rotter & Grün 2010 was not needed' 'unreached: 0.' \
+              'unreached: 0;' 'unreached: none.' 'unreached: none. all reached' \
+              'unreached: none at all'; do
+    printf 'role 2 said things\n%s\n' "$form" > "$tmp/lkroles/02-doi-or-die.md"
+    t "honest zero '$form' passes" 0 cmd_check "$tmp/lk_arch.md"
+  done
+  # A real count keeps failing when a sentence follows it, and the message now names the
+  # number the role actually wrote instead of `?`.
+  printf 'role 2 said things\nunreached: 3. Smith 2019 was behind a paywall\n' > "$tmp/lkroles/02-doi-or-die.md"
+  t 'unreached: 3 + a sentence still FAILS' 1 cmd_check "$tmp/lk_arch.md"
+  # ONLY TRAILING punctuation is dropped. A fraction is not a count of sources, so it stays
+  # unparsable rather than being taken for the 0 in front of the dot.
+  printf 'role 2 said things\nunreached: 0.5\n' > "$tmp/lkroles/02-doi-or-die.md"
+  t 'unreached: 0.5 is not a count and FAILS' 1 cmd_check "$tmp/lk_arch.md"
+  # ⚠ STATED RESIDUAL, asserted so it cannot move unnoticed: THE FIRST FIELD WINS, under every
+  # value and not only a punctuated one. `unreached: 0 (all reached)` has always passed, so a
+  # zero with prose after it cannot be refused as a class; the cost is that a count buried
+  # behind a leading zero passes too. Dropping trailing punctuation widened this slightly --
+  # before, `0,` happened to fail for its comma rather than for its content, which is not a
+  # check, it is a coincidence. A role that writes one number and means another is caught by
+  # the main thread reading the report before synthesis, not by a field parser.
+  printf 'role 2 said things\nunreached: 0, but 4 were paywalled\n' > "$tmp/lkroles/02-doi-or-die.md"
+  t 'RESIDUAL: a count behind a leading zero passes' 0 cmd_check "$tmp/lk_arch.md"
   # A role report quoting the grammar in a fence is citing it, not counting.
   printf 'role 2 said things\nunreached: 0\n```\nunreached: N\n```\n' > "$tmp/lkroles/02-doi-or-die.md"
   t 'a fenced unreached: N quote is skipped' 0 cmd_check "$tmp/lk_arch.md"
