@@ -10,8 +10,8 @@ type: software
 authors:
   - given-names: Tony
     family-names: DeFazio
-    # ORCID intentionally omitted — add `orcid: "https://orcid.org/0000-0000-0000-0000"`
-    # here and in .zenodo.json if/when you want the two to agree.
+    # Keep the ORCID identical in .zenodo.json, which Zenodo reads in preference to this file.
+    orcid: "https://orcid.org/0000-0001-7302-7528"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.22063835
